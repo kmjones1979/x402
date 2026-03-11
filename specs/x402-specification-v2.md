@@ -8,7 +8,7 @@ This specification defines the core x402 protocol for internet-native payments. 
 
 - **Protocol fundamentals**: Payment requirements format, payment payload structure, and core message schemas
 - **Facilitator interface**: Standard APIs for payment verification and settlement
-- **Payment schemes**: Extensible payment methods (currently supporting the "exact" scheme)
+- **Payment schemes**: Extensible payment methods (e.g. "exact", "upto", "deferred")
 - **Security considerations**: Replay attack prevention and trust minimization
 
 **Out of Scope**: This specification does not include:
@@ -311,6 +311,10 @@ For Solana (SVM), the `exact` scheme is implemented using `TransferChecked` for 
 
 Full SVM details are specified in `specs/schemes/exact/scheme_exact_svm.md`.
 
+**6.3 Deferred Scheme (overview)**
+
+The "deferred" scheme enables trust-minimized micropayments via off-chain signed vouchers that aggregate and settle on-chain when economically viable. Buyers fund an escrow per seller; each payment is a signed voucher; sellers claim against the escrow later. Designed for small amounts; for larger payments, use exact or upto. Full specification: `specs/schemes/deferred/scheme_deferred.md`, with EVM details in `scheme_deferred_evm.md` and facilitator behavior in `scheme_deferred_facilitator.md`.
+
 **7. Facilitator Interface**
 
 The facilitator provides HTTP REST APIs for payment verification and settlement. This allows resource servers to delegate blockchain operations to trusted third parties or host the endpoints themselves. Note that while the core x402 protocol is transport-agnostic, facilitator APIs are currently standardized as HTTP endpoints.
@@ -410,6 +414,8 @@ Executes a verified payment by broadcasting the transaction to the blockchain.
 **Request:** Same structure as `/verify` endpoint (contains `paymentPayload` and `paymentRequirements`).
 
 > **Note**: While the request structure is identical, some payment schemes may assign different semantics to fields at settlement time versus verification time. For example, in the `upto` scheme, the `amount` field in `paymentRequirements` represents the maximum authorized amount at verification time, but the actual amount to settle at settlement time. See individual scheme specifications for details.
+>
+> Some schemes (e.g. `deferred` when claiming a previously stored voucher by reference) may allow `paymentRequirements` to be omitted or minimal on **POST /settle**, when the facilitator can derive required context from the payload or from stored state. See the scheme and facilitator specifications for details.
 
 **Successful Response:**
 
