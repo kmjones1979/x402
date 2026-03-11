@@ -13,6 +13,12 @@ export {
   type Permit2AllowanceParams,
 } from "./exact/client";
 
+// Deferred scheme
+export { DeferredEvmScheme } from "./deferred/client";
+export type { DeferredEvmPayload, DeferredVoucher } from "./deferred/types";
+export { isDeferredPayload } from "./deferred/types";
+export { deferredVoucherTypes, deferredEscrowABI } from "./deferred/constants";
+
 // Signers
 export { toClientEvmSigner, toFacilitatorEvmSigner } from "./signer";
 export type { ClientEvmSigner, FacilitatorEvmSigner } from "./signer";

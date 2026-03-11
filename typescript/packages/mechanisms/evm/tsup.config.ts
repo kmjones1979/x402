@@ -9,6 +9,9 @@ const baseConfig = {
     "exact/facilitator/index": "src/exact/facilitator/index.ts",
     "exact/v1/client/index": "src/exact/v1/client/index.ts",
     "exact/v1/facilitator/index": "src/exact/v1/facilitator/index.ts",
+    "deferred/client/index": "src/deferred/client/index.ts",
+    "deferred/server/index": "src/deferred/server/index.ts",
+    "deferred/facilitator/index": "src/deferred/facilitator/index.ts",
   },
   dts: {
     resolve: true,
